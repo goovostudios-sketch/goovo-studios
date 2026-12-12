@@ -1240,14 +1240,17 @@ html.st-motion.st-ready .st-hint{opacity:var(--hint,1)}
 @media (hover:none){ .fx-view{opacity:1;translate:0 0} }
 @media (prefers-reduced-motion:reduce){ .stk-media,.pc-media{transform:none!important} }
 
-/* ── BRANDS MARQUEE ── */
-#brands{background:var(--orange);color:var(--ink);overflow:hidden;padding:26px 0 30px;position:relative;z-index:6}
-.brands-cap{margin:0 var(--gutter) 14px;color:var(--ink);opacity:.75}
-.brands-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
-#brands:hover .brands-track{animation-play-state:paused}
-.brands-track ul{display:flex;align-items:center;gap:44px;list-style:none;margin:0;padding:0 22px}
-.brands-track li{display:flex;align-items:center;gap:44px;white-space:nowrap;font:800 clamp(30px,5vw,72px)/1 Unbounded,sans-serif;letter-spacing:-.04em}
-.brands-track li::after{content:"";width:16px;height:16px;border-radius:999px;background:var(--violet);flex:0 0 auto}
+/* ── BRANDS — logo marquee ── */
+#brands{background:#fff;color:var(--ink);overflow:hidden;padding:56px 0 64px;position:relative;z-index:6}
+.brands-cap{margin:0 var(--gutter) 34px;color:var(--ink);opacity:.55;text-align:center}
+.logo-row{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logo-row + .logo-row{margin-top:38px}
+.brands-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
+.rev-dir .brands-track{animation-direction:reverse}
+.logo-row:hover .brands-track{animation-play-state:paused}
+.brands-track ul{display:flex;align-items:center;gap:clamp(56px,8vw,120px);list-style:none;margin:0;padding:0 clamp(28px,4vw,60px)}
+.brands-track li img{height:clamp(40px,5vw,70px);width:auto;max-width:220px;object-fit:contain;opacity:.6;filter:grayscale(1);transition:opacity 300ms var(--ease-standard)}
+.brands-track li img:hover{opacity:1}
 /* ── FAQ ── */
 .faq{display:grid;gap:12px;max-width:980px}
 .faq-item{border-radius:var(--r-card,20px);background:var(--violet-700);border:1px solid rgba(243,240,219,.14);transition:border-color var(--t-ui) var(--ease-standard),background var(--t-ui) var(--ease-standard)}
@@ -1541,7 +1544,8 @@ html.st-motion.st-ready .st-hint{opacity:var(--hint,1)}
 <!-- BRANDS -->
 <div id="brands" aria-label="Brands we have built">
   <p class="cap brands-cap">Systems built across food, fashion, SaaS &amp; fitness</p>
-  <div class="brands-track"><ul><li>CHOMP</li><li>DOS</li><li>Noodle Mahal</li><li>Raptor&#39;s Grill</li><li>Wave</li><li>Platform 7</li><li>Nashta Talkies</li><li>Dispatch Skool</li><li>Thicc Patty</li><li>Fytro</li><li>Purwah</li><li>Encore</li><li>Waqfa</li></ul><ul aria-hidden="true"><li>CHOMP</li><li>DOS</li><li>Noodle Mahal</li><li>Raptor&#39;s Grill</li><li>Wave</li><li>Platform 7</li><li>Nashta Talkies</li><li>Dispatch Skool</li><li>Thicc Patty</li><li>Fytro</li><li>Purwah</li><li>Encore</li><li>Waqfa</li></ul></div>
+  <div class="logo-row"><div class="brands-track"><ul><li><img src="work/logos/chomp.png" alt="CHOMP" loading="lazy" decoding="async"></li><li><img src="work/logos/dos.png" alt="DOS" loading="lazy" decoding="async"></li><li><img src="work/logos/raptors-grill.png" alt="Raptor's Grill" loading="lazy" decoding="async"></li><li><img src="work/logos/wave-coffee.png" alt="Wave" loading="lazy" decoding="async"></li><li><img src="work/logos/platform-7.png" alt="Platform 7" loading="lazy" decoding="async"></li><li><img src="work/logos/nashta-talkies.png" alt="Nashta Talkies" loading="lazy" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="work/logos/chomp.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/dos.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/raptors-grill.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/wave-coffee.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/platform-7.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/nashta-talkies.png" alt="" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="logo-row rev-dir"><div class="brands-track"><ul><li><img src="work/logos/dispatch-skool.png" alt="Dispatch Skool" loading="lazy" decoding="async"></li><li><img src="work/logos/thicc-patty.png" alt="Thicc Patty" loading="lazy" decoding="async"></li><li><img src="work/logos/fytro.png" alt="Fytro" loading="lazy" decoding="async"></li><li><img src="work/logos/purwah.png" alt="Purwah" loading="lazy" decoding="async"></li><li><img src="work/logos/encore.png" alt="Encore" loading="lazy" decoding="async"></li><li><img src="work/logos/waqfa.png" alt="Waqfa" loading="lazy" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="work/logos/dispatch-skool.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/thicc-patty.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/fytro.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/purwah.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/encore.png" alt="" loading="lazy" decoding="async"></li><li><img src="work/logos/waqfa.png" alt="" loading="lazy" decoding="async"></li></ul></div></div>
 </div>
 
 <!-- PROCESS -->

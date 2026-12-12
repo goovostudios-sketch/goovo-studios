@@ -1275,6 +1275,14 @@ html.st-motion.st-ready .st-hint{opacity:var(--hint,1)}
   .fx-view{-webkit-backdrop-filter:none;backdrop-filter:none}
   .stk-card{box-shadow:none}
 }
+
+/* ── DARKER VIOLET — violet steps back so the work leads ── */
+:root{--violet-deep:linear-gradient(180deg,var(--violet-700) 0%,color-mix(in srgb,var(--violet-700) 45%,var(--ink)) 38%,var(--ink) 100%)}
+#portfolio,.on-violet{background:var(--violet-deep)!important}
+footer{background:linear-gradient(180deg,var(--ink) 0%,var(--violet-700) 100%)}
+#menu{background:var(--violet-700)}
+.quote{background:color-mix(in srgb,var(--violet-700) 60%,var(--ink))}
+.faq-item{background:color-mix(in srgb,var(--violet-700) 55%,var(--ink))}
 .foot-logo{overflow:hidden;margin:clamp(48px,7vw,96px) 0 0}
 .foot-logo img{display:block;width:100%;height:auto}
 </style>

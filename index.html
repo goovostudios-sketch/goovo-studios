@@ -1247,9 +1247,9 @@ html.st-motion.st-ready .st-hint{opacity:var(--hint,1)}
 .logo-row + .logo-row{margin-top:38px}
 .brands-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
 .rev-dir .brands-track{animation-direction:reverse}
-.logo-row:hover .brands-track{animation-play-state:paused}
 .brands-track ul{display:flex;align-items:center;gap:clamp(56px,8vw,120px);list-style:none;margin:0;padding:0 clamp(28px,4vw,60px)}
-.brands-track li img{height:clamp(40px,5vw,70px);width:auto;max-width:220px;object-fit:contain;opacity:.6;filter:grayscale(1);transition:opacity 300ms var(--ease-standard)}
+.brands-track li{display:flex;align-items:center;justify-content:center;width:clamp(120px,13vw,190px);height:clamp(64px,7vw,100px)}
+.brands-track li img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;opacity:.6;filter:grayscale(1);transition:opacity 300ms var(--ease-standard)}
 .brands-track li img:hover{opacity:1}
 /* ── FAQ ── */
 .faq{display:grid;gap:12px;max-width:980px}

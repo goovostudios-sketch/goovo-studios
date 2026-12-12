@@ -29,6 +29,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#3B1450">
+<script>/* always open on the landing view, not where the last visit left off */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) { window.scrollTo(0, 0); addEventListener('load', function(){ window.scrollTo(0, 0); }); addEventListener('pageshow', function(e){ if (e.persisted) window.scrollTo(0, 0); }); }
+</script>
 <link rel="preload" as="image" type="image/webp" href="lion/s01.webp" media="(min-width:1000px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="lion/sm01.webp" media="(max-width:999px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2973,6 +2977,10 @@ if (/[?&]sent=1/.test(location.search)){
   var proxy = {p:0};
   gsap.to(proxy, {p:1, ease:'none', onUpdate:function(){ apply(proxy.p); },
     scrollTrigger:{trigger:stage, start:'top top', end:'bottom bottom', scrub:.3, invalidateOnRefresh:true,
+      /* never ease in from a stale value: coming back into the stage from below, or after a refresh,
+         the scene jumps straight to where the scroll is, so the hero can't flash in for a frame */
+      onRefresh:function(s){ var t = s.getTween && s.getTween(); if (t) t.progress(1); },
+      onEnterBack:function(s){ var t = s.getTween && s.getTween(); if (t && Math.abs(proxy.p - s.progress) > .1) t.progress(1); },
       onUpdate:function(s){
         if (s.progress > .25) far = true;
         var on = s.progress > .002;

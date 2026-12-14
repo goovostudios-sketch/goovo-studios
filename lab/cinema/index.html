@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Goovo — Now Showing (demo)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#3B1450;--v7:#2A0E37;--ink:#0E0E0E;--bone:#F3F0DB;--orange:#F29045}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--bone);font-family:Archivo,sans-serif}
+.pad{min-height:70vh;display:grid;place-items:center;text-align:center;padding:0 24px}
+.pad h1{font:800 clamp(34px,6vw,80px)/1 Unbounded,sans-serif;letter-spacing:-.04em;margin:0}
+.pad p{color:#ac90ba;margin-top:14px;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+
+/* ── CINEMA ── */
+#cinema{position:relative;height:420vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050505}
+.hall{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*1.474));aspect-ratio:740/502;translate:-50% -50%;
+  transform-origin:50.25% 37.15%;will-change:transform}
+.hall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) contrast(1.05)}
+.screen{position:absolute;left:28.6%;top:20.9%;width:43.3%;height:32.6%;overflow:hidden;background:#000;
+  box-shadow:0 0 120px 40px rgba(242,144,69,.18)}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 38%,rgba(243,240,219,.10),transparent 70%)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.0) 40%,rgba(5,5,5,.85) 100%)}
+.title{position:absolute;left:0;right:0;bottom:10vh;text-align:center;z-index:3;pointer-events:none}
+.title .cap{font:600 12px/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--orange)}
+.title h2{margin:14px 0 0;font:800 clamp(44px,9vw,150px)/.9 Unbounded,sans-serif;letter-spacing:-.05em}
+.title h2 span{display:inline-block;opacity:0;translate:0 60%;rotate:6deg;filter:blur(8px)}
+.title h2 .o{color:var(--orange)}
+.hint{position:absolute;left:50%;top:5vh;translate:-50% 0;font:600 11px/1 Archivo;letter-spacing:.3em;text-transform:uppercase;color:#888;z-index:3}
+
+/* ── PROGRAM (tickets) ── */
+#program{padding:clamp(70px,10vw,130px) 0;background:linear-gradient(180deg,#050505,var(--v7) 60%,var(--ink))}
+.ph{padding:0 clamp(20px,5vw,64px);margin-bottom:40px}
+.ph .cap{font:600 12px/1 Archivo;letter-spacing:.28em;text-transform:uppercase;color:var(--orange)}
+.ph h3{margin:14px 0 0;font:800 clamp(34px,5vw,72px)/.95 Unbounded,sans-serif;letter-spacing:-.04em}
+.track{display:flex;gap:22px;overflow-x:auto;padding:0 clamp(20px,5vw,64px) 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.ticket{flex:0 0 clamp(250px,24vw,330px);scroll-snap-align:start;background:var(--bone);color:var(--ink);border-radius:22px;overflow:hidden;position:relative}
+.ticket .media{position:relative;aspect-ratio:9/13;background:#111;overflow:hidden}
+.ticket video,.ticket img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.9,.1,1)}
+.ticket:hover video,.ticket:hover img{scale:1.05}
+.stub{position:relative;padding:18px 20px 20px;border-top:2px dashed rgba(14,14,14,.25)}
+.stub::before,.stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--v7)}
+.stub::before{left:-12px}.stub::after{right:-12px}
+.stub small{font:600 10.5px/1 Archivo;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.stub b{display:block;margin-top:8px;font:800 22px/1.05 Unbounded,sans-serif;letter-spacing:-.03em}
+.stub span{display:block;margin-top:8px;font-size:13.5px;opacity:.7}
+.admit{position:absolute;top:14px;left:14px;z-index:2;padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--bone);font:700 10.5px/1 Archivo;letter-spacing:.18em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.title h2 span{opacity:1;translate:none;rotate:none;filter:none}}
+</style>
+</head>
+<body>
+
+<section class="pad"><div><h1>Scroll down.</h1><p>Demo · Now Showing section</p></div></section>
+
+<section id="cinema" aria-label="Now showing">
+  <div class="pin">
+    <div class="hall">
+      <img src="hall-v1.webp" alt="" width="1480" height="1004">
+      <div class="screen">
+        <img src="screen-poster-v1.jpg" alt="">
+        <video data-src="screen-v1.mp4" muted loop playsinline preload="none" poster="screen-poster-v1.jpg"></video>
+      </div>
+      <i class="beam"></i>
+    </div>
+    <i class="shade"></i>
+    <div class="hint">Scroll</div>
+    <div class="title"><div class="cap">Goovo Studios presents</div><h2 aria-label="Now showing"><span>N</span><span>O</span><span>W</span> <span class="o">S</span><span class="o">H</span><span class="o">O</span><span class="o">W</span><span class="o">I</span><span class="o">N</span><span class="o">G</span></h2></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="ph"><div class="cap">Tonight's program</div><h3>Five shows.<br>One studio.</h3></div>
+  <div class="track">
+    <article class="ticket"><div class="media"><span class="admit">Admit one</span><video data-src="poca-v1.mp4" muted loop playsinline preload="none" poster="poca-poster-v1.jpg"></video></div><div class="stub"><small>Show 01</small><b>Motion Graphics</b><span>Stings, explainers, brand films</span></div></article>
+    <article class="ticket"><div class="media"><span class="admit">Admit one</span><video data-src="poca-v1.mp4" muted loop playsinline preload="none" poster="poca-poster-v1.jpg"></video></div><div class="stub"><small>Show 02</small><b>Reels</b><span>Short-form video for feeds</span></div></article>
+    <article class="ticket"><div class="media"><span class="admit">Admit one</span><img src="../../work/chomp-hero-v2.webp" alt="CHOMP branding" loading="lazy"></div><div class="stub"><small>Show 03</small><b>Branding</b><span>Marks, systems, brand books</span></div></article>
+    <article class="ticket"><div class="media"><span class="admit">Admit one</span><img src="../../work/dos-hero-v2.webp" alt="DOS social design" loading="lazy"></div><div class="stub"><small>Show 04</small><b>Social Design</b><span>Post systems that hold a grid</span></div></article>
+    <article class="ticket"><div class="media"><span class="admit">Admit one</span><video data-src="poca-v1.mp4" muted loop playsinline preload="none" poster="poca-poster-v1.jpg"></video></div><div class="stub"><small>Show 05</small><b>UGC Ads</b><span>Creator-style ads that sell</span></div></article>
+  </div>
+</section>
+
+<section class="pad"><div><h1>End of demo.</h1><p>Rest of the site continues here</p></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* videos load only when near the screen, pause when they leave */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    else{v.pause();}});},{rootMargin:'300px 0px'});
+  vids.forEach(function(v){io.observe(v);});
+})();
+/* cinema: title cards in, then the camera rides into the screen */
+(function(){
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var hall=document.querySelector('.hall');
+  function fill(){var w=hall.offsetWidth;return Math.max(innerWidth/(w*.433),innerHeight/(w*.326*1.0))*1.02;}
+  var tl=gsap.timeline({scrollTrigger:{trigger:'#cinema',start:'top top',end:'bottom bottom',scrub:.4,invalidateOnRefresh:true}});
+  tl.to('.hint',{opacity:0,duration:.05},0)
+    .to('.title h2 span',{opacity:1,translate:'0 0%',rotate:0,filter:'blur(0px)',stagger:.02,duration:.18,ease:'back.out(1.6)'},.02)
+    .to('.title',{opacity:0,y:-40,duration:.12},.42)
+    .to('.shade',{opacity:0,duration:.2},.4)
+    .fromTo(hall,{scale:1},{scale:function(){return fill();},duration:.45,ease:'power2.inOut'},.42)
+    .to('.hall>img',{filter:'brightness(.2) contrast(1.05)',duration:.3},.45);
+})();
+</script>
+</body>
+</html>

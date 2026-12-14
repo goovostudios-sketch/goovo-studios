@@ -15,11 +15,13 @@
 .pad p{color:#ac90ba;margin-top:14px;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
 
 /* ── CINEMA ── */
-#cinema{position:relative;height:300vh}
+#cinema{position:relative;height:420vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050505}
-.hall{position:absolute;inset:clamp(14px,3vw,40px);border-radius:clamp(18px,3vw,36px);overflow:hidden;will-change:transform}
+.hall{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*1.474));aspect-ratio:740/502;translate:-50% -50%;
+  transform-origin:50.25% 37.15%;will-change:transform}
 .hall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) contrast(1.05)}
-.screen{position:absolute;inset:0;overflow:hidden;background:#000}
+.screen{position:absolute;left:28.6%;top:20.9%;width:43.3%;height:32.6%;overflow:hidden;background:#000;
+  box-shadow:0 0 120px 40px rgba(242,144,69,.18)}
 .screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 38%,rgba(243,240,219,.10),transparent 70%)}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.0) 40%,rgba(5,5,5,.85) 100%)}
@@ -58,6 +60,7 @@
 <section id="cinema" aria-label="Now showing">
   <div class="pin">
     <div class="hall">
+      <img src="hall-v1.webp" alt="" width="1480" height="1004">
       <div class="screen">
         <img src="screen-poster-v1.jpg" alt="">
         <video data-src="screen-v1.mp4" muted loop playsinline preload="none" poster="screen-poster-v1.jpg"></video>
@@ -105,7 +108,8 @@
     .to('.title h2 span',{opacity:1,translate:'0 0%',rotate:0,filter:'blur(0px)',stagger:.02,duration:.18,ease:'back.out(1.6)'},.02)
     .to('.title',{opacity:0,y:-40,duration:.12},.42)
     .to('.shade',{opacity:0,duration:.2},.4)
-    .fromTo(hall,{scale:.86,borderRadius:'48px'},{scale:1,borderRadius:'0px',duration:.45,ease:'power2.inOut'},.42);
+    .fromTo(hall,{scale:1},{scale:function(){return fill();},duration:.45,ease:'power2.inOut'},.42)
+    .to('.hall>img',{filter:'brightness(.2) contrast(1.05)',duration:.3},.45);
 })();
 </script>
 </body>

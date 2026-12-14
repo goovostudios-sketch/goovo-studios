@@ -1538,7 +1538,7 @@ footer{background:linear-gradient(180deg,var(--ink) 0%,var(--violet-700) 100%)}
       </a></div></div>
   <div id="showreel" aria-labelledby="sr-title">
     <div class="wrap sr-head"><div><span class="cap">Showreel</span><h2 id="sr-title">Branding. Social. Motion. <em>Video ads.</em></h2></div></div>
-    <div class="sr-stage"><div class="sr-frame"><video id="srVideo" muted loop playsinline preload="metadata" aria-label="Goovo Studios showreel: branding, social design, motion graphics and video ads"><source src="work/showreel-v11.mp4" type="video/mp4"></video></div></div>
+    <div class="sr-stage"><div class="sr-frame"><video id="srVideo" muted loop playsinline preload="none" data-src="work/showreel-v11.mp4" data-src-m="work/showreel-m-v11.mp4" aria-label="Goovo Studios showreel: branding, social design, motion graphics and video ads"></video></div></div>
   </div>
   <div class="more-label wrap"><span class="cap">What we make</span>
       <div class="rev" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end">
@@ -3033,8 +3033,8 @@ if (/[?&]sent=1/.test(location.search)){
 <script>
 (function(){var v=document.getElementById('srVideo');if(!v)return;
 v.addEventListener('playing',function(){v.classList.add('on');});
-var vis=false;function go(){if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;go();},{threshold:0}).observe(v);}else{vis=true;go();}
+var vis=false;function go(){if(vis&&!v.getAttribute('src')){v.src=(innerWidth<900||(navigator.connection&&navigator.connection.saveData))?v.dataset.srcM:v.dataset.src;}if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;go();},{threshold:0,rootMargin:'300px 0px'}).observe(v);}else{vis=true;go();}
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo('.sr-frame',{scale:.62,borderRadius:28},{scale:1,borderRadius:8,ease:'none',scrollTrigger:{trigger:'#showreel',start:'top 90%',end:'top 5%',scrub:.5}});

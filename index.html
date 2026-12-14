@@ -976,13 +976,16 @@ html.lenis{scroll-behavior:auto}
 .who-row .avatar{display:flex;color:var(--ink);font:600 15px/1 Archivo,sans-serif}
 
 /* ── REEL — two rows of work that slide with the scroll ── */
-#showreel{background:var(--ink);padding:clamp(56px,7vw,110px) 0 0;position:relative}
+#showreel{padding:clamp(70px,9vw,140px) 0 clamp(50px,6vw,90px);position:relative}
+.sr-stage{padding:0 clamp(12px,2vw,28px)}
 .sr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(20px,2.4vw,32px)}
 .sr-head .cap{color:rgba(243,240,219,.6)}
 .sr-head h2{font:800 clamp(28px,4.4vw,64px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;color:var(--bone);margin:10px 0 0}
 .sr-head h2 em{font-style:normal;color:var(--orange)}
-.sr-frame{position:relative;aspect-ratio:16/9;border-radius:clamp(10px,1.4vw,20px);overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.45)}
-.sr-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sr-frame{position:relative;aspect-ratio:16/9;max-height:92vh;margin:0 auto;transform-origin:50% 30%;will-change:transform;border-radius:clamp(10px,1.4vw,20px);overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.sr-frame{background:#000 url(work/showreel-poster-v1.webp) center/cover no-repeat;contain:paint}
+.sr-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease;transform:translateZ(0);backface-visibility:hidden}
+.sr-frame video.on{opacity:1}
 #reel{background:var(--ink);padding:clamp(56px,7vw,110px) 0 clamp(70px,8vw,120px);overflow:hidden;position:relative}
 .reel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(26px,3vw,40px)}
 .reel-head .cap{color:rgba(243,240,219,.6)}
@@ -1383,14 +1386,6 @@ footer{background:linear-gradient(180deg,var(--ink) 0%,var(--violet-700) 100%)}
 </div>
 
 
-<!-- SHOWREEL -->
-<section id="showreel" aria-labelledby="sr-title">
-  <div class="wrap">
-    <div class="sr-head"><div><span class="cap">Showreel</span><h2 id="sr-title">Branding. Social. Motion. <em>Video ads.</em></h2></div></div>
-    <div class="sr-frame"><video id="srVideo" muted loop playsinline preload="none" poster="work/showreel-poster-v1.webp" aria-label="Goovo Studios showreel: branding, social design, motion graphics and video ads"><source data-src="work/showreel-v1.mp4" type="video/mp4"></video></div>
-  </div>
-</section>
-
 <!-- REEL — work strip, slides with the scroll -->
 <div id="reel">
   <div class="wrap reel-head"><span class="cap">Fresh off the studio floor</span><a href="#portfolio">See the work<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a></div>
@@ -1526,6 +1521,10 @@ footer{background:linear-gradient(180deg,var(--ink) 0%,var(--violet-700) 100%)}
         <div class="pc-media"><img src="work/noodle-mahal-grid-v1.webp" style="object-position:50% 50%" alt="Noodle Mahal brand identity" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()"><span class="pc-tallback" aria-hidden="true">Noodle Mahal</span></div>
         <div class="pc-meta"><span class="pc-num">13</span><div><h3>Noodle Mahal</h3><p>Mughal noodle house</p></div><span class="pc-pill" aria-hidden="true">View<svg viewBox="0 0 16 16"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></div>
       </a></div></div>
+  <div id="showreel" aria-labelledby="sr-title">
+    <div class="wrap sr-head"><div><span class="cap">Showreel</span><h2 id="sr-title">Branding. Social. Motion. <em>Video ads.</em></h2></div></div>
+    <div class="sr-stage"><div class="sr-frame"><video id="srVideo" muted loop playsinline preload="metadata" aria-label="Goovo Studios showreel: branding, social design, motion graphics and video ads"><source src="work/showreel-v1.mp4" type="video/mp4"></video></div></div>
+  </div>
   <div class="more-label wrap"><span class="cap">What we make</span>
       <div class="rev" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end">
         <div class="arrows">
@@ -3016,10 +3015,15 @@ if (/[?&]sent=1/.test(location.search)){
 })();
 </script>
 <script>
-(function(){var v=document.getElementById('srVideo');if(!v)return;var loaded=false;
-function load(){if(loaded)return;loaded=true;var so=v.querySelector('source');so.src=so.getAttribute('data-src');v.load();}
-if(!('IntersectionObserver' in window)){load();v.play();return;}
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(loaded){v.pause();}});},{rootMargin:'200px 0px',threshold:.15}).observe(v);
+(function(){var v=document.getElementById('srVideo');if(!v)return;
+v.addEventListener('playing',function(){v.classList.add('on');});
+var vis=false;function go(){if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;go();},{threshold:0}).observe(v);}else{vis=true;go();}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo('.sr-frame',{scale:.62,borderRadius:28},{scale:1,borderRadius:8,ease:'none',scrollTrigger:{trigger:'#showreel',start:'top 90%',end:'top 5%',scrub:.5}});
+  gsap.fromTo('.sr-head',{opacity:0,y:40},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:'#showreel',start:'top 90%',end:'top 50%',scrub:.5}});
+}
 })();
 </script>
 </body>

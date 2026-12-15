@@ -77,7 +77,7 @@ section{padding:96px 0}
 .cta .btn-o{background:var(--ink);color:var(--bone)}
 .cta .btn-g{border-color:rgba(14,14,14,.4);color:var(--ink)}
 footer{padding:56px 0 40px;font-size:14.5px}
-footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
 footer h4{font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:12px;color:var(--orange)}
 footer ul{list-style:none;display:grid;gap:6px}
 footer a{text-decoration:none;opacity:.8}

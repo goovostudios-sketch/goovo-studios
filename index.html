@@ -1214,7 +1214,7 @@ html.lenis{scroll-behavior:auto}
 .st-ch{display:inline-block}
 .st-sub{margin:0;max-width:48ch;color:var(--violet-100);font:400 clamp(16px,1.2vw,18px)/1.75 Archivo,sans-serif}
 .st-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.st-hint{position:absolute;left:50%;bottom:24px;z-index:3;display:none;flex-direction:column;align-items:center;gap:10px;transform:translateX(-50%);font:500 11px/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--violet-100)}
+.st-hint{position:absolute;left:40%;bottom:24px;z-index:3;display:none;flex-direction:column;align-items:center;gap:10px;transform:translateX(-50%);font:500 11px/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--violet-100)}
 .st-hint i{width:1px;height:44px;background:linear-gradient(var(--bone),transparent)}
 .st-win{position:relative;height:80vh;margin:0 var(--gutter) 64px;border-radius:28px;overflow:hidden;background:var(--ink)}
 .st-cols{position:absolute;inset:-12% -4%;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,18px);padding:0 clamp(8px,1.2vw,18px)}
@@ -2935,12 +2935,20 @@ if (/[?&]sent=1/.test(location.search)){
     if (dy + dh < H){ g = ctx.createLinearGradient(0, dy + dh * .8, 0, dy + dh); g.addColorStop(0, BG0); g.addColorStop(1, BG); ctx.fillStyle = g; ctx.fillRect(0, dy + dh * .8, W, H); }
   }
   function clampF(f){ return Math.max(0, Math.min(N - 1, f)); }
+  var baseShift = 0;
   function size(){
     var d = Math.min(window.devicePixelRatio || 1, wide.matches ? 1.5 : 1.25); lastKey = '';
     cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
-    measureO(); apply(cur); render();
+    baseShift = shift0(); measureO(); apply(cur); render();
   }
-  function shift0(){ return wide.matches ? .195 : innerWidth > innerHeight ? .22 : 0; }
+  /* desktop: he stands clear of the headline (PURPOSE runs 5.75em; his arm starts 27% into the frame) */
+  function shift0(){
+    var W = innerWidth, H = innerHeight;
+    if (!wide.matches) return W > H ? .22 : 0;
+    var right = $('.st-copy').getBoundingClientRect().left + parseFloat(getComputedStyle(h1).fontSize) * 5.75;
+    var dw = FW * Math.max(W / FW, H / FH);
+    return Math.max(.195, Math.min(.3, (right + W * .012 - (W - dw) / 2 - dw * .27) / W));
+  }
 
   /* ── the O of ON: the fly-through pivots on its counter ── */
   var oX = 0, oY = 0;
@@ -2970,7 +2978,7 @@ if (/[?&]sent=1/.test(location.search)){
     h1.style.opacity = 1 - seg(p, .15, .2);
     /* the lion */
     st.sf = st.sf0 + (END - st.sf0) * seg(p, 0, .72);   /* picks up from whatever frame the idle was on */
-    st.shift = shift0() * (1 - inOut(seg(p, .04, .44)));
+    st.shift = baseShift * (1 - inOut(seg(p, .04, .44)));
     st.mfit = smooth(seg(p, .02, .2));
     st.fill = smooth(seg(p, .56, .7));
     var zq = seg(p, .68, .85); st.zoom = 1 + zq * zq * .35;      /* keeps pushing in while the case opens */
@@ -3051,7 +3059,6 @@ if (/[?&]sent=1/.test(location.search)){
         }
       }}});
 
-  st.shift = shift0();
   size(); window.addEventListener('resize', size);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measureO(); apply(cur); ScrollTrigger.refresh(); });
   window.addEventListener('load', function(){ measureO(); ScrollTrigger.refresh(); });

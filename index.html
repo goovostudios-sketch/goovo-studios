@@ -3042,7 +3042,7 @@ if (/[?&]sent=1/.test(location.search)){
 
   /* ── packs: the drop first, then the pose, then the throw ── */
   function loadPack(k, retry){
-    return fetch('goava/' + (SMALL ? 'm' : 'd') + ('0' + (k + 1)).slice(-2) + (k === 10 || k === 11 ? '-v2.bin' : '-v1.bin')).then(function(r){
+    return fetch('goava/' + (SMALL ? 'm' : 'd') + ('0' + (k + 1)).slice(-2) + (k > 6 && k < 12 ? '-v2.bin' : '-v1.bin')).then(function(r){
       if (!r.ok) throw 0; return r.arrayBuffer();
     }).then(function(buf){
       var v = new DataView(buf), n = v.getUint32(0, true), o = 4 + n * 4;

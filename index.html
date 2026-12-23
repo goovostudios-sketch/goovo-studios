@@ -3079,6 +3079,8 @@ if (/[?&]sent=1/.test(location.search)){
     playIntro();
     /* the rest stream in two at a time, in the order they are needed */
     var k = 2; (function go(){ if (k < PACKS){ var a = [loadPack(k++)]; if (k < PACKS) a.push(loadPack(k++)); Promise.all(a).then(go, go); } })();
+    /* the work inside the case: loaded and decoded before the lid lifts, never while it moves */
+    setTimeout(function(){ [].forEach.call(cols.querySelectorAll('img'), function(im){ im.loading = 'eager'; if (im.decode) im.decode().catch(function(){}); }); }, 1200);
   }
 
   /* ── scroll: a smoothed proxy feeds apply() ── */

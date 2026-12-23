@@ -1251,7 +1251,7 @@ html.lenis{scroll-behavior:auto}
 }
 html.st-motion #stCanvas{display:block}
 html.st-motion .st-poster{display:none}
-html.st-motion #stage{height:570vh}
+html.st-motion #stage{height:690vh}
 html.st-motion.st-still .st-poster{display:block}
 html.st-motion.st-still #stCanvas{display:none}
 html.st-motion .st-pin{position:sticky;top:0;height:100vh;height:100svh}
@@ -2830,7 +2830,7 @@ if (/[?&]sent=1/.test(location.search)){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* ═══ STAGE — 195 frames on a canvas, driven by one scroll value.
+/* ═══ STAGE — 273 frames on a canvas, driven by one scroll value.
    p 0       Goava in his landing pose, LOUD ON PURPOSE on screen
    p .01–.20 the headline flies forward through the O of ON
    p 0–.72   he stands, winds up and throws the case at the camera
@@ -2844,8 +2844,8 @@ if (/[?&]sent=1/.test(location.search)){
   var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
   var stage = $('#stage'), cv = $('#stCanvas'), ctx = cv.getContext('2d', {alpha:false});
   var h1 = $('.st-h1'), win = $('.st-win'), cols = $('.st-cols'), colEls = $$('.st-col'), cap = $('.st-cap'), shade = $('.st-shade'), hint = $('.st-hint');
-  var N = 195, IDLE_A = 74, IDLE_B = 94, FPS = 24, BG = '#1A082A', BG0 = 'rgba(26,8,42,0)';
-  var CASE_U = .5, CASE_V = .8, END = 194;   /* the last frame: the case covers the whole lens */
+  var N = 273, IDLE_A = 74, IDLE_B = 94, FPS = 24, BG = '#1A082A', BG0 = 'rgba(26,8,42,0)';
+  var CASE_U = .5, CASE_V = .8, END = 272;   /* the last frame: the case covers the whole lens */
   var st = {f:0, sf:IDLE_B, sf0:IDLE_B, idleOn:false, shift:0, zoom:1, mfit:0, fill:0, scrolled:false};
   var wide = matchMedia('(min-width:1000px)');
   var idle = null, intro = null, began = false, far = false;
@@ -2868,10 +2868,10 @@ if (/[?&]sent=1/.test(location.search)){
   /* ── canvas ── */
   /* goava/dNN = 1920×1080, goava/mNN = 960×720 (centre crop, portrait screens).
      Each pack holds 15 WebP frames: count, sizes, bytes. The packs stay compressed in memory;
-     only the frames around the playhead, plus every 10th as a safety net, are kept decoded. */
-  var PER = 15, PACKS = Math.ceil(N / PER), KEY = 10;
+     only the frames around the playhead, plus every 14th as a safety net, are kept decoded. */
+  var PER = 15, PACKS = Math.ceil(N / PER), KEY = 14;
   var SMALL = matchMedia('(max-width:999px) and (orientation:portrait)').matches;      /* picked once, at load */
-  var FW = SMALL ? 960 : 1920, FH = SMALL ? 720 : 1080, AHEAD = SMALL ? 14 : 12, BACK = 4;
+  var FW = SMALL ? 960 : 1920, FH = SMALL ? 720 : 1080, AHEAD = SMALL ? 18 : 15, BACK = 4;
   var blobs = new Array(N), bmps = new Array(N), busy = {}, flying = 0, head = 0, dir = 1;
   function decode(blob){
     if (window.createImageBitmap) return createImageBitmap(blob);
@@ -2941,6 +2941,34 @@ if (/[?&]sent=1/.test(location.search)){
     if (dy > 0){ g = ctx.createLinearGradient(0, dy, 0, dy + dh * .2); g.addColorStop(0, BG); g.addColorStop(1, BG0); ctx.fillStyle = g; ctx.fillRect(0, dy - 1, W, dh * .2 + 1); }
     if (dy + dh < H){ g = ctx.createLinearGradient(0, dy + dh * .8, 0, dy + dh); g.addColorStop(0, BG0); g.addColorStop(1, BG); ctx.fillStyle = g; ctx.fillRect(0, dy + dh * .8, W, H); }
     if (st.open){ cut(lid, true, dx, dy, dw, dh); cut(body, false, dx, dy, dw, dh); }
+  }
+  /* ── the playhead ──
+     Scroll only says where to go; the playhead travels there in time, so a wheel notch never shows as a step.
+     MAP spends scroll by how much the picture moves (fast parts get more of it).
+     LIVE spans are the wind-up/release and the last whip of the spin: once touched they play through
+     at film speed, the way they were shot, and never park on a motion-blurred frame. */
+  var MAP = [[0,94],[.0223,100],[.0503,106],[.0845,112],[.1302,118],[.181,124],[.2185,130],[.2481,136],[.2678,142],[.2808,148],[.2924,154],[.3094,160],[.3146,161],[.3646,177],[.3702,178],[.4001,184],[.4285,190],[.4566,196],[.4828,202],[.5061,208],[.5263,214],[.5515,220],[.5819,226],[.6164,232],[.6408,235],[.6908,242],[.7127,244],[.7785,250],[.8443,256],[.9084,262],[.966,268],[1,272]];
+  var LIVE = [[161,177],[235,242]], goal = IDLE_B, way = 1, running = false;
+  function mapF(u){
+    for (var i = 1; i < MAP.length; i++) if (u <= MAP[i][0]){ var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); }
+    return END;
+  }
+  function live(f, d){ for (var i = 0; i < LIVE.length; i++){ var z = LIVE[i]; if (d > 0 ? f >= z[0] && f < z[1] : f > z[0] && f <= z[1]) return z; } return null; }
+  function head2(f, now){
+    if (Math.abs(f - goal) > .02) way = f > goal ? 1 : -1;
+    goal = f;
+    if (now){ st.sf = f; return; }
+    if (!running){ running = true; gsap.ticker.add(travel); }
+  }
+  function travel(time, ms){
+    var dt = Math.min(ms, 50) / 1000, z = null, to = goal;
+    for (var i = 0; i < LIVE.length; i++) if (goal > LIVE[i][0] && goal < LIVE[i][1]) to = way > 0 ? LIVE[i][1] : LIVE[i][0];
+    var gap = to - st.sf, d = gap < 0 ? -1 : 1, far = Math.abs(gap);
+    if (!st.scrolled || far < .02){ if (st.scrolled) st.sf = to; running = false; gsap.ticker.remove(travel); render(); return; }
+    z = live(st.sf, d);
+    var speed = z ? Math.max(27, (far - (d > 0 ? z[1] - st.sf : st.sf - z[0])) * 2.2) : Math.max(4, far * 8);
+    var step = Math.min(far, speed * dt), edge = z ? (d > 0 ? z[1] : z[0]) : null;
+    st.sf += d * step; render();
   }
   function clampF(f){ return Math.max(0, Math.min(N - 1, f)); }
   /* ── the two halves of the case, cut from the last frame along its real seam ── */
@@ -3013,7 +3041,7 @@ if (/[?&]sent=1/.test(location.search)){
     h1.style.transform = p > 0 ? 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + (1 + fe * (wide.matches ? 34 : 20)).toFixed(3) + ')' : '';
     h1.style.opacity = 1 - seg(p, .15, .2);
     /* the lion */
-    st.sf = st.sf0 + (END - st.sf0) * seg(p, 0, .708);   /* picks up from whatever frame the idle was on */
+    var u = seg(p, 0, .708); head2(mapF(u) + (st.sf0 - IDLE_B) * (1 - seg(u, 0, .05)), p >= .709 || p <= 0);
     st.shift = baseShift * (1 - inOut(seg(p, .04, .44)));
     st.mfit = smooth(seg(p, .02, .2));
     st.fill = smooth(seg(p, .56, .7));
@@ -3042,7 +3070,7 @@ if (/[?&]sent=1/.test(location.search)){
 
   /* ── packs: the drop first, then the pose, then the throw ── */
   function loadPack(k, retry){
-    return fetch('goava/' + (SMALL ? 'm' : 'd') + ('0' + (k + 1)).slice(-2) + (k > 6 && k < 12 ? '-v2.bin' : '-v1.bin')).then(function(r){
+    return fetch('goava/' + (SMALL ? 'm' : 'd') + ('0' + (k + 1)).slice(-2) + (k > 5 ? '-v3.bin' : '-v1.bin')).then(function(r){
       if (!r.ok) throw 0; return r.arrayBuffer();
     }).then(function(buf){
       var v = new DataView(buf), n = v.getUint32(0, true), o = 4 + n * 4;
@@ -3085,7 +3113,9 @@ if (/[?&]sent=1/.test(location.search)){
 
   /* ── scroll: a smoothed proxy feeds apply() ── */
   var proxy = {p:0};
-  gsap.to(proxy, {p:1, ease:'none', onUpdate:function(){ apply(proxy.p); },
+  /* three quarters of the scroll belongs to him, the rest to the case opening */
+  function pace(q){ return q < .752 ? q * .72 / .752 : .72 + (q - .752) * .28 / .248; }
+  gsap.to(proxy, {p:1, ease:'none', onUpdate:function(){ apply(pace(proxy.p)); },
     scrollTrigger:{trigger:stage, start:'top top', end:'bottom bottom', scrub:.3, invalidateOnRefresh:true,
       /* never ease in from a stale value: coming back into the stage from below, or after a refresh,
          the scene jumps straight to where the scroll is, so the hero can't flash in for a frame */
@@ -3096,7 +3126,7 @@ if (/[?&]sent=1/.test(location.search)){
         if (s.progress > .25) far = true;
         var on = s.progress > .002;
         if (on !== st.scrolled){
-          if (on) st.sf0 = Math.max(IDLE_A, st.f);
+          if (on){ st.sf0 = Math.min(IDLE_B, Math.max(IDLE_A, st.f)); st.sf = st.sf0; }
           st.scrolled = on;
           if (idle){ on ? idle.pause() : idle.resume(); }
           render();

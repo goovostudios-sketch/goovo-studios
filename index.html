@@ -1251,7 +1251,7 @@ html.lenis{scroll-behavior:auto}
 }
 html.st-motion #stCanvas{display:block}
 html.st-motion .st-poster{display:none}
-html.st-motion #stage{height:520vh}
+html.st-motion #stage{height:570vh}
 html.st-motion.st-still .st-poster{display:block}
 html.st-motion.st-still #stCanvas{display:none}
 html.st-motion .st-pin{position:sticky;top:0;height:100vh;height:100svh}
@@ -1260,7 +1260,13 @@ html.st-motion .st-win{position:absolute;inset:0;height:auto;margin:0;border-rad
 html.st-motion .st-cap{opacity:0}
 html.st-motion .st-hint{opacity:0;transition:opacity 600ms ease}
 html.st-motion.st-ready .st-hint{opacity:var(--hint,1)}
-.st-win{will-change:clip-path}
+.st-fit{align-content:stretch!important;grid-auto-rows:1fr}
+.st-fit .st-tile{aspect-ratio:auto!important;min-height:0}
+.st-veil,.st-glow,.st-half{position:absolute;inset:0;pointer-events:none;opacity:0}
+.st-veil{background:#0E0805;z-index:1}
+.st-glow{z-index:1;background:radial-gradient(75% 46% at 50% 38%,rgba(255,226,178,.96) 0%,rgba(242,144,69,.62) 38%,rgba(242,144,69,0) 100%)}
+.st-half{width:100%;height:100%;z-index:5;opacity:1;visibility:hidden;will-change:transform}
+html:not(.st-motion) .st-half{display:none}
 
 
 /* ── IMAGE FX — tilt + light sweep + view pill on work media ── */
@@ -2828,7 +2834,8 @@ if (/[?&]sent=1/.test(location.search)){
    p 0       Goava in his landing pose, LOUD ON PURPOSE on screen
    p .01–.20 the headline flies forward through the O of ON
    p 0–.72   he stands, winds up and throws the case at the camera
-   p .72–.85 the case has filled the screen: it opens from the middle onto the work ═══ */
+   p .72–.95 the case has filled the screen: lid and body part along the real seam, light
+             spills out and the work comes up from inside ═══ */
 (function(){
   'use strict';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger) return;
@@ -2838,7 +2845,7 @@ if (/[?&]sent=1/.test(location.search)){
   var stage = $('#stage'), cv = $('#stCanvas'), ctx = cv.getContext('2d', {alpha:false});
   var h1 = $('.st-h1'), win = $('.st-win'), cols = $('.st-cols'), colEls = $$('.st-col'), cap = $('.st-cap'), shade = $('.st-shade'), hint = $('.st-hint');
   var N = 195, IDLE_A = 74, IDLE_B = 94, FPS = 24, BG = '#1A082A', BG0 = 'rgba(26,8,42,0)';
-  var CASE_U = .5, CASE_V = .5, END = 194;   /* the last frame: the case covers the whole lens */
+  var CASE_U = .5, CASE_V = .8, END = 194;   /* the last frame: the case covers the whole lens */
   var st = {f:0, sf:IDLE_B, sf0:IDLE_B, idleOn:false, shift:0, zoom:1, mfit:0, fill:0, scrolled:false};
   var wide = matchMedia('(min-width:1000px)');
   var idle = null, intro = null, began = false, far = false;
@@ -2915,7 +2922,7 @@ if (/[?&]sent=1/.test(location.search)){
     seek(i); if (!bmps[i]) pump();
     var n = pick(i);
     if (idling && n === i && bmps[i + 1]) mix = Math.round((f - i) * 20) / 20;      /* the pose breathes: blend neighbours, so 24fps reads as 60 */
-    var key = n + '|' + mix + '|' + st.shift.toFixed(4) + '|' + st.zoom.toFixed(4) + '|' + st.mfit.toFixed(4) + '|' + st.fill.toFixed(4) + '|' + cv.width + 'x' + cv.height;
+    var key = n + '|' + (st.open ? 1 : 0) + '|' + mix + '|' + st.shift.toFixed(4) + '|' + st.zoom.toFixed(4) + '|' + st.mfit.toFixed(4) + '|' + st.fill.toFixed(4) + '|' + cv.width + 'x' + cv.height;
     if (key === lastKey) return; lastKey = key;
     var W = cv.width, H = cv.height;
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
@@ -2933,13 +2940,42 @@ if (/[?&]sent=1/.test(location.search)){
     if (dx > 0){ g = ctx.createLinearGradient(dx, 0, dx + dw * .25, 0); g.addColorStop(0, BG); g.addColorStop(1, BG0); ctx.fillStyle = g; ctx.fillRect(dx - 1, 0, dw * .25 + 1, H); }
     if (dy > 0){ g = ctx.createLinearGradient(0, dy, 0, dy + dh * .2); g.addColorStop(0, BG); g.addColorStop(1, BG0); ctx.fillStyle = g; ctx.fillRect(0, dy - 1, W, dh * .2 + 1); }
     if (dy + dh < H){ g = ctx.createLinearGradient(0, dy + dh * .8, 0, dy + dh); g.addColorStop(0, BG0); g.addColorStop(1, BG); ctx.fillStyle = g; ctx.fillRect(0, dy + dh * .8, W, H); }
+    if (st.open){ cut(lid, true, dx, dy, dw, dh); cut(body, false, dx, dy, dw, dh); }
   }
   function clampF(f){ return Math.max(0, Math.min(N - 1, f)); }
+  /* ── the two halves of the case, cut from the last frame along its real seam ── */
+  var SEAM = [[-.2,.2],[0,.225],[.15,.25],[.3,.29],[.48,.337],[.6,.376],[.8,.432],[1,.49],[1.2,.548]];
+  function layer(cls, tag, box){ var e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); box.appendChild(e); return e; }
+  var veil = layer('st-veil', 'div', win), glow = layer('st-glow', 'div', win);
+  var body = layer('st-half', 'canvas', win.parentNode), lid = layer('st-half', 'canvas', win.parentNode);
+  function cut(c, up, X, Y, DW, DH){
+    var W = cv.width, H = cv.height, g = c.getContext('2d');
+    if (c.width !== W || c.height !== H){ c.width = W; c.height = H; } else g.clearRect(0, 0, W, H);
+    var P = SEAM.map(function(q){ return [X + (SMALL ? (q[0] - .125) / .75 : q[0]) * DW, Y + q[1] * DH + (up ? 0 : -2)]; });
+    function line(){
+      g.moveTo(P[0][0], P[0][1]);
+      for (var i = 1; i < P.length - 1; i++) g.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2);
+      g.lineTo(P[P.length - 1][0], P[P.length - 1][1]);
+    }
+    g.save(); g.beginPath(); line();
+    g.lineTo(P[P.length - 1][0], up ? -H : H * 2); g.lineTo(P[0][0], up ? -H : H * 2); g.closePath(); g.clip();
+    g.drawImage(cv, 0, 0);
+    g.restore();
+    c.style.transformOrigin = '50% ' + ((Y + .35 * DH) / H * 100).toFixed(2) + '%';
+  }
+  /* columns must still cover the screen at the end of their drift: stretch the short ones */
+  function fitCols(){
+    colEls.forEach(function(c, i){
+      c.style.height = ''; c.classList.remove('st-fit');
+      var short = c.offsetTop + cols.offsetTop + c.offsetHeight * [.92, 1.05, .88][i] < innerHeight * 1.03;
+      if (short){ c.style.height = Math.ceil((innerHeight * 1.05 - cols.offsetTop - c.offsetTop) / [.92, 1.05, .88][i]) + 'px'; c.classList.add('st-fit'); }
+    });
+  }
   var baseShift = 0;
   function size(){
     var d = Math.min(window.devicePixelRatio || 1, wide.matches ? 1.5 : 1.25); lastKey = '';
     cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d);
-    baseShift = shift0(); measureO(); apply(cur); render();
+    baseShift = shift0(); fitCols(); measureO(); apply(cur); render();
   }
   /* desktop: he stands clear of the headline (PURPOSE runs 5.75em; his arm starts 27% into the frame) */
   function shift0(){
@@ -2977,23 +3013,29 @@ if (/[?&]sent=1/.test(location.search)){
     h1.style.transform = p > 0 ? 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + (1 + fe * (wide.matches ? 34 : 20)).toFixed(3) + ')' : '';
     h1.style.opacity = 1 - seg(p, .15, .2);
     /* the lion */
-    st.sf = st.sf0 + (END - st.sf0) * seg(p, 0, .72);   /* picks up from whatever frame the idle was on */
+    st.sf = st.sf0 + (END - st.sf0) * seg(p, 0, .708);   /* picks up from whatever frame the idle was on */
     st.shift = baseShift * (1 - inOut(seg(p, .04, .44)));
     st.mfit = smooth(seg(p, .02, .2));
     st.fill = smooth(seg(p, .56, .7));
-    var zq = seg(p, .68, .85); st.zoom = 1 + zq * zq * .35;      /* keeps pushing in while the case opens */
+    st.zoom = 1 + .16 * smooth(seg(p, .56, .708));
     shade.style.opacity = 1 - seg(p, .05, .35);
-    /* the case opens from the middle */
-    var op = inOut(seg(p, .72, .85));
-    win.style.visibility = p >= .72 ? 'visible' : 'hidden';
-    win.style.clipPath = 'inset(' + (50 * (1 - op)).toFixed(2) + '% 0% ' + (50 * (1 - op)).toFixed(2) + '% 0%)';
-    var cq = 1 - Math.pow(1 - seg(p, .72, .93), 3);
-    cols.style.transform = 'scale(' + (1.35 - .35 * cq).toFixed(4) + ')';
+    /* the case opens: the lid lifts, the body drops, the camera moves in between them */
+    var o = seg(p, .72, .95), open = o * o * o * (o * (o * 6 - 15) + 10), on = p >= .72;
+    st.open = p >= .709;      /* the shot is still by now, so the halves are cut once */
+    win.style.visibility = on ? 'visible' : 'hidden';
+    lid.style.visibility = body.style.visibility = on && o < 1 ? 'visible' : 'hidden';
+    var push = 1 + .4 * open;
+    lid.style.transform = 'translate3d(0,' + (-82 * open).toFixed(3) + '%,0) rotate(' + (-2.5 * open).toFixed(3) + 'deg) scale(' + push.toFixed(4) + ')';
+    body.style.transform = 'translate3d(0,' + (108 * open).toFixed(3) + '%,0) rotate(' + (1.5 * open).toFixed(3) + 'deg) scale(' + push.toFixed(4) + ')';
+    veil.style.opacity = (.9 * (1 - smooth(seg(open, .08, .8)))).toFixed(3);
+    glow.style.opacity = (smooth(seg(open, 0, .035)) * (1 - smooth(seg(open, .14, .85)))).toFixed(3);
+    var cq = smooth(seg(p, .74, .97));
+    cols.style.transform = 'scale(' + (1.22 - .22 * cq).toFixed(4) + ')';
     var cp = seg(p, .72, 1);
     if (colEls[0]) colEls[0].style.transform = 'translate3d(0,' + (4 - 12 * cp) + '%,0)';
     if (colEls[1]) colEls[1].style.transform = 'translate3d(0,' + (-6 + 11 * cp) + '%,0)';
     if (colEls[2]) colEls[2].style.transform = 'translate3d(0,' + (6 - 18 * cp) + '%,0)';
-    var cap1 = seg(p, .85, .92);
+    var cap1 = smooth(seg(p, .9, .96));
     cap.style.opacity = cap1; cap.style.transform = 'translate3d(0,' + ((1 - cap1) * 40).toFixed(1) + 'px,0)';
     render();
   }
